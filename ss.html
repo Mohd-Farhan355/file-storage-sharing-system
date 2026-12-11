@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AI Student Performance Predictor</title>
+
+<style>
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+:root{
+    --bg:#f4f7fb;
+    --card:#ffffff;
+    --text:#172033;
+    --muted:#667085;
+    --primary:#4f46e5;
+    --secondary:#06b6d4;
+    --border:#e4e7ec;
+    --input:#f8fafc;
+    --shadow:0 15px 40px rgba(15,23,42,.10);
+}
+
+body.dark{
+    --bg:#07111f;
+    --card:#111c2e;
+    --text:#f8fafc;
+    --muted:#aab6c8;
+    --border:#26364d;
+    --input:#0c1728;
+    --shadow:0 15px 40px rgba(0,0,0,.35);
+}
+
+body{
+    background:var(--bg);
+    color:var(--text);
+    min-height:100vh;
+    transition:.3s;
+}
+
+.container{
+    width:92%;
+    max-width:1150px;
+    margin:auto;
+}
+
+/* HEADER */
+
+header{
+    padding:20px 0;
+}
+
+.nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+}
+
+.logo{
+    font-size:23px;
+    font-weight:800;
+}
+
+.logo span{
+    color:var(--primary);
+}
+
+.theme-btn{
+    border:none;
+    background:var(--card);
+    color:var(--text);
+    border:1px solid var(--border);
+    padding:11px 16px;
+    border-radius:12px;
+    cursor:pointer;
+    font-size:15px;
+    box-shadow:var(--shadow);
+}
+
+/* HERO */
+
+.hero{
+    margin-top:25px;
+    padding:45px 25px;
+    text-align:center;
+    border-radius:28px;
+    background:linear-gradient(135deg,#4f46e5,#06b6d4);
+    color:white;
+    box-shadow:var(--shadow);
+}
+
+.badge{
+    display:inline-block;
+    padding:8px 15px;
+    background:rgba(255,255,255,.18);
+    border-radius:30px;
+    margin-bottom:18px;
+    font-size:13px;
+}
+
+.hero h1{
+    font-size:42px;
+    margin-bottom:12px;
+}
+
+.hero p{
+    opacity:.9;
+    font-size:17px;
+}
+
+/* CARDS */
+
+.card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:22px;
+    padding:28px;
+    margin-top:25px;
+    box-shadow:var(--shadow);
+}
+
+.section-title{
+    font-size:22px;
+    margin-bottom:6px;
+}
+
+.section-subtitle{
+    color:var(--muted);
+    margin-bottom:25px;
+}
+
+/* PROFILE */
+
+.profile-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:18px;
+}
+
+label{
+    display:block;
+    font-size:14px;
+    font-weight:700;
+    margin-bottom:8px;
+}
+
+input,
+select{
+    width:100%;
+    padding:13px;
+    border-radius:12px;
+    border:1px solid var(--border);
+    background:var(--input);
+    color:var(--text);
+    outline:none;
+    font-size:15px;
+}
+
+input:focus,
+select:focus{
+    border-color:var(--primary);
+}
+
+/* HOW AI WORKS */
+
+.ai-box{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+}
+
+.ai-info{
+    padding:22px;
+    border-radius:18px;
+    background:var(--input);
+    border:1px solid var(--border);
+}
+
+.ai-icon{
+    font-size:32px;
+    margin-bottom:12px;
+}
+
+.ai-info h3{
+    margin-bottom:8px;
+}
+
+.ai-info p{
+    color:var(--muted);
+    line-height:1.6;
+}
+
+/* PARAMETERS */
+
+.parameters{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:20px;
+}
+
+.parameter{
+    background:var(--input);
+    border:1px solid var(--border);
+    padding:20px;
+    border-radius:18px;
+}
+
+.parameter-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:15px;
+}
+
+.value{
+    background:var(--primary);
+    color:white;
+    padding:6px 10px;
+    border-radius:8px;
+    font-weight:bold;
+}
+
+.range{
+    width:100%;
+    accent-color:var(--primary);
+    cursor:pointer;
+}
+
+.number{
+    margin-top:12px;
+}
+
+/* BUTTONS */
+
+.buttons{
+    display:flex;
+    gap:15px;
+    margin-top:25px;
+}
+
+.btn{
+    flex:1;
+    padding:15px;
+    border:none;
+    border-radius:13px;
+    cursor:pointer;
+    font-size:16px;
+    font-weight:bold;
+}
+
+.predict{
+    background:var(--primary);
+    color:white;
+}
+
+.reset{
+    background:var(--input);
+    color:var(--text);
+    border:1px solid var(--border);
+}
+
+/* RESULT */
+
+.result{
+    text-align:center;
+}
+
+.result-icon{
+    font-size:55px;
+}
+
+.prediction{
+    font-size:65px;
+    font-weight:900;
+    color:var(--primary);
+    margin:10px 0;
+}
+
+.status{
+    font-size:21px;
+    font-weight:bold;
+    margin-bottom:20px;
+}
+
+.progress-bg{
+    height:18px;
+    background:var(--border);
+    border-radius:20px;
+    overflow:hidden;
+    max-width:700px;
+    margin:20px auto;
+}
+
+.progress{
+    height:100%;
+    background:linear-gradient(90deg,#4f46e5,#06b6d4);
+    width:{{ prediction|default(0) }}%;
+    transition:1s;
+}
+
+.student-result{
+    color:var(--muted);
+    margin-top:12px;
+}
+
+/* RECOMMENDATIONS */
+
+.recommendations{
+    text-align:left;
+    max-width:750px;
+    margin:25px auto 0;
+}
+
+.recommendation{
+    padding:14px;
+    margin-top:10px;
+    border-radius:12px;
+    background:var(--input);
+    border-left:4px solid var(--primary);
+}
+
+/* ANALYSIS */
+
+.analysis{
+    display:grid;
+    gap:18px;
+}
+
+.analysis-row{
+    display:grid;
+    grid-template-columns:180px 1fr 60px;
+    align-items:center;
+    gap:15px;
+}
+
+.analysis-bg{
+    height:12px;
+    background:var(--border);
+    border-radius:20px;
+    overflow:hidden;
+}
+
+.analysis-bar{
+    height:100%;
+    background:linear-gradient(90deg,#4f46e5,#06b6d4);
+}
+
+/* FEATURES */
+
+.features{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+
+.feature{
+    text-align:center;
+    padding:25px;
+    background:var(--input);
+    border:1px solid var(--border);
+    border-radius:18px;
+}
+
+.feature-icon{
+    font-size:35px;
+    margin-bottom:12px;
+}
+
+.feature p{
+    color:var(--muted);
+    margin-top:8px;
+}
+
+/* AWS */
+
+.aws{
+    text-align:center;
+    padding:35px;
+}
+
+.aws h2{
+    margin-bottom:12px;
+}
+
+.aws p{
+    color:var(--muted);
+    line-height:1.7;
+}
+
+/* TECH */
+
+.tech{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    justify-content:center;
+    margin-top:20px;
+}
+
+.tech span{
+    padding:9px 13px;
+    border-radius:20px;
+    background:var(--input);
+    border:1px solid var(--border);
+    font-size:13px;
+}
+
+/* FOOTER */
+
+footer{
+    text-align:center;
+    padding:35px 0;
+    color:var(--muted);
+}
+
+/* MOBILE */
+
+@media(max-width:800px){
+
+    .hero h1{
+        font-size:31px;
+    }
+
+    .profile-grid{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .parameters{
+        grid-template-columns:1fr;
+    }
+
+    .features{
+        grid-template-columns:1fr;
+    }
+
+    .ai-box{
+        grid-template-columns:1fr;
+    }
+
+}
+
+@media(max-width:500px){
+
+    .profile-grid{
+        grid-template-columns:1fr;
+    }
+
+    .buttons{
+        flex-direction:column;
+    }
+
+    .analysis-row{
+        grid-template-columns:110px 1fr 45px;
+        font-size:13px;
+    }
+
+    .card{
+        padding:20px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="container">
+
+<div class="nav">
+
+<div class="logo">
+🎓 AI <span>Student Performance</span>
+</div>
+
+<button class="theme-btn" onclick="toggleTheme()" id="themeButton">
+🌙 Dark Mode
+</button>
+
+</div>
+
+</div>
+</header>
+
+
+<main class="container">
+
+<!-- HERO -->
+
+<section class="hero">
+
+<div class="badge">
+🤖 Machine Learning Powered
+</div>
+
+<h1>Predict Your Academic Future</h1>
+
+<p>
+Analyze your academic performance using Artificial Intelligence
+and get personalized recommendations.
+</p>
+
+</section>
+
+
+<!-- STUDENT PROFILE -->
+
+<section class="card">
+
+<h2 class="section-title">👨‍🎓 Student Profile</h2>
+
+<p class="section-subtitle">
+Enter your basic academic information
+</p>
+
+<form method="POST" action="/predict">
+
+<div class="profile-grid">
+
+<div>
+<label>Student Name</label>
+<input
+type="text"
+name="student_name"
+placeholder="Enter your name"
+required>
+</div>
+
+<div>
+<label>Roll Number</label>
+<input
+type="text"
+name="roll_no"
+placeholder="Enter roll number"
+required>
+</div>
+
+<div>
+<label>Course</label>
+
+<select name="course" required>
+
+<option value="">Select Course</option>
+<option>BCA</option>
+<option>B.Tech</option>
+<option>BBA</option>
+<option>MCA</option>
+<option>Other</option>
+
+</select>
+
+</div>
+
+<div>
+<label>Semester</label>
+
+<select name="semester" required>
+
+<option value="">Select Semester</option>
+
+<option>1st Semester</option>
+<option>2nd Semester</option>
+<option>3rd Semester</option>
+<option>4th Semester</option>
+<option>5th Semester</option>
+<option>6th Semester</option>
+<option>7th Semester</option>
+<option>8th Semester</option>
+
+</select>
+
+</div>
+
+</div>
+
+
+<!-- AI -->
+
+<div class="ai-box" style="margin-top:25px;">
+
+<div class="ai-info">
+
+<div class="ai-icon">🧠</div>
+
+<h3>Random Forest Regression</h3>
+
+<p>
+Our Machine Learning model analyzes multiple academic
+parameters and predicts the student's expected performance.
+</p>
+
+</div>
+
+<div class="ai-info">
+
+<div class="ai-icon">☁️</div>
+
+<h3>AWS Cloud Deployment</h3>
+
+<p>
+The application runs on an AWS EC2 cloud server and can
+be connected with an Application Load Balancer.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- PERFORMANCE PARAMETERS -->
+
+<section class="card">
+
+<h2 class="section-title">📊 Academic Performance Parameters</h2>
+
+<p class="section-subtitle">
+Enter your academic percentages from 0 to 100
+</p>
+
+
+<div class="parameters">
+
+
+<!-- PREVIOUS -->
+
+<div class="parameter">
+
+<div class="parameter-top">
+
+<label>📚 Previous Semester %</label>
+
+<span class="value" id="previousValue">
+50%
+</span>
+
+</div>
+
+<input
+class="range"
+type="range"
+min="0"
+max="100"
+step="0.1"
+value="50"
+id="previousRange"
+oninput="syncValue('previousRange','previousInput','previousValue')">
+
+<input
+class="number"
+type="number"
+name="previous_semester"
+id="previousInput"
+min="0"
+max="100"
+step="0.1"
+value="50"
+required
+oninput="syncValue('previousInput','previousRange','previousValue')">
+
+</div>
+
+
+<!-- CURRENT INTERNAL -->
+
+<div class="parameter">
+
+<div class="parameter-top">
+
+<label>📝 Current Internal %</label>
+
+<span class="value" id="internalValue">
+50%
+</span>
+
+</div>
+
+<input
+class="range"
+type="range"
+min="0"
+max="100"
+step="0.1"
+value="50"
+id="internalRange"
+oninput="syncValue('internalRange','internalInput','internalValue')">
+
+<input
+class="number"
+type="number"
+name="current_internal"
+id="internalInput"
+min="0"
+max="100"
+step="0.1"
+value="50"
+required
+oninput="syncValue('internalInput','internalRange','internalValue')">
+
+</div>
+
+
+<!-- ASSIGNMENT -->
+
+<div class="parameter">
+
+<div class="parameter-top">
+
+<label>📑 Assignment %</label>
+
+<span class="value" id="assignmentValue">
+50%
+</span>
+
+</div>
+
+<input
+class="range"
+type="range"
+min="0"
+max="100"
+step="0.1"
+value="50"
+id="assignmentRange"
+oninput="syncValue('assignmentRange','assignmentInput','assignmentValue')">
+
+<input
+class="number"
+type="number"
+name="assignment"
+id="assignmentInput"
+min="0"
+max="100"
+step="0.1"
+value="50"
+required
+oninput="syncValue('assignmentInput','assignmentRange','assignmentValue')">
+
+</div>
+
+
+<!-- ATTENDANCE -->
+
+<div class="parameter">
+
+<div class="parameter-top">
+
+<label>📅 Attendance %</label>
+
+<span class="value" id="attendanceValue">
+75%
+</span>
+
+</div>
+
+<input
+class="range"
+type="range"
+min="0"
+max="100"
+step="0.1"
+value="75"
+id="attendanceRange"
+oninput="syncValue('attendanceRange','attendanceInput','attendanceValue')">
+
+<input
+class="number"
+type="number"
+name="attendance"
+id="attendanceInput"
+min="0"
+max="100"
+step="0.1"
+value="75"
+required
+oninput="syncValue('attendanceInput','attendanceRange','attendanceValue')">
+
+</div>
+
+
+</div>
+
+
+<div class="buttons">
+
+<button type="submit" class="btn predict">
+🚀 Predict My Performance
+</button>
+
+<button type="reset" class="btn reset" onclick="resetValues()">
+↻ Reset
+</button>
+
+</div>
+
+</form>
+
+</section>
+
+
+{% if prediction is defined %}
+
+<!-- RESULT -->
+
+<section class="card result">
+
+<div class="result-icon">
+{{ emoji }}
+</div>
+
+<h2>
+Hello {{ student_name }}!
+</h2>
+
+<p class="student-result">
+{{ course }} • {{ semester }} • Roll No: {{ roll_no }}
+</p>
+
+<div class="prediction">
+{{ prediction }}%
+</div>
+
+<div class="status">
+{{ status }}
+</div>
+
+<div class="progress-bg">
+
+<div class="progress"></div>
+
+</div>
+
+
+<!-- RECOMMENDATIONS -->
+
+<div class="recommendations">
+
+<h3>🤖 AI Recommendations</h3>
+
+{% for recommendation in recommendations %}
+
+<div class="recommendation">
+💡 {{ recommendation }}
+</div>
+
+{% endfor %}
+
+</div>
+
+</section>
+
+
+<!-- ANALYSIS -->
+
+<section class="card">
+
+<h2 class="section-title">
+📈 Performance Analysis
+</h2>
+
+<p class="section-subtitle">
+Your academic parameters
+</p>
+
+<div class="analysis">
+
+<div class="analysis-row">
+
+<span>Previous Sem.</span>
+
+<div class="analysis-bg">
+<div class="analysis-bar"
+style="width:{{ previous_semester }}%">
+</div>
+</div>
+
+<strong>{{ previous_semester }}%</strong>
+
+</div>
+
+
+<div class="analysis-row">
+
+<span>Internal</span>
+
+<div class="analysis-bg">
+<div class="analysis-bar"
+style="width:{{ current_internal }}%">
+</div>
+</div>
+
+<strong>{{ current_internal }}%</strong>
+
+</div>
+
+
+<div class="analysis-row">
+
+<span>Assignment</span>
+
+<div class="analysis-bg">
+<div class="analysis-bar"
+style="width:{{ assignment }}%">
+</div>
+</div>
+
+<strong>{{ assignment }}%</strong>
+
+</div>
+
+
+<div class="analysis-row">
+
+<span>Attendance</span>
+
+<div class="analysis-bg">
+<div class="analysis-bar"
+style="width:{{ attendance }}%">
+</div>
+</div>
+
+<strong>{{ attendance }}%</strong>
+
+</div>
+
+</div>
+
+</section>
+
+{% endif %}
+
+
+<!-- FEATURES -->
+
+<section class="card">
+
+<h2 class="section-title" style="text-align:center;">
+✨ System Features
+</h2>
+
+<div class="features">
+
+<div class="feature">
+
+<div class="feature-icon">🤖</div>
+
+<h3>AI Prediction</h3>
+
+<p>
+Machine Learning based academic performance prediction.
+</p>
+
+</div>
+
+
+<div class="feature">
+
+<div class="feature-icon">☁️</div>
+
+<h3>AWS Cloud</h3>
+
+<p>
+Hosted on scalable AWS cloud infrastructure.
+</p>
+
+</div>
+
+
+<div class="feature">
+
+<div class="feature-icon">⚡</div>
+
+<h3>Fast Analysis</h3>
+
+<p>
+Get prediction and recommendations instantly.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- AWS -->
+
+<section class="card aws">
+
+<h2>☁️ AWS Cloud Architecture</h2>
+
+<p>
+This AI Student Performance Prediction System is deployed
+on Amazon EC2. Multiple EC2 instances can be connected
+through an Application Load Balancer to distribute user requests.
+</p>
+
+<div class="tech">
+
+<span>Python</span>
+<span>Flask</span>
+<span>Machine Learning</span>
+<span>Random Forest</span>
+<span>Scikit-learn</span>
+<span>Pandas</span>
+<span>HTML5</span>
+<span>CSS3</span>
+<span>JavaScript</span>
+<span>AWS EC2</span>
+<span>Load Balancer</span>
+
+</div>
+
+</section>
+
+</main>
+
+
+<footer>
+
+<p>
+🎓 AI Student Performance Prediction System
+</p>
+
+<p style="margin-top:8px;">
+Powered by Python • Machine Learning • AWS Cloud
+</p>
+
+</footer>
+
+
+<script>
+
+/* DARK MODE */
+
+function toggleTheme(){
+
+    document.body.classList.toggle("dark");
+
+    const button = document.getElementById("themeButton");
+
+    if(document.body.classList.contains("dark")){
+
+        button.innerHTML = "☀️ Light Mode";
+
+        localStorage.setItem("theme","dark");
+
+    }else{
+
+        button.innerHTML = "🌙 Dark Mode";
+
+        localStorage.setItem("theme","light");
+
+    }
+
+}
+
+
+/* REMEMBER THEME */
+
+window.onload = function(){
+
+    const theme = localStorage.getItem("theme");
+
+    if(theme === "dark"){
+
+        document.body.classList.add("dark");
+
+        document.getElementById("themeButton").innerHTML =
+        "☀️ Light Mode";
+
+    }
+
+};
+
+
+/* RANGE + NUMBER SYNC */
+
+function syncValue(sourceId,targetId,valueId){
+
+    const source = document.getElementById(sourceId);
+
+    const target = document.getElementById(targetId);
+
+    const value = document.getElementById(valueId);
+
+    target.value = source.value;
+
+    value.innerHTML = source.value + "%";
+
+}
+
+
+/* RESET */
+
+function resetValues(){
+
+    setTimeout(function(){
+
+        document.getElementById("previousRange").value = 50;
+        document.getElementById("previousInput").value = 50;
+        document.getElementById("previousValue").innerHTML = "50%";
+
+        document.getElementById("internalRange").value = 50;
+        document.getElementById("internalInput").value = 50;
+        document.getElementById("internalValue").innerHTML = "50%";
+
+        document.getElementById("assignmentRange").value = 50;
+        document.getElementById("assignmentInput").value = 50;
+        document.getElementById("assignmentValue").innerHTML = "50%";
+
+        document.getElementById("attendanceRange").value = 75;
+        document.getElementById("attendanceInput").value = 75;
+        document.getElementById("attendanceValue").innerHTML = "75%";
+
+    },50);
+
+}
+
+</script>
+
+</body>
+</html>
